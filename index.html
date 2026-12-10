@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Sarah</title>
+<meta name="claude:search" content="Site CV interactif d'une Senior PMO freelance spécialisée dans les programmes CRM et IA pour le service client et la vente. On y branche cinq connecteurs plug and play, on parcourt cinq missions IA, on filtre une carrière par expertise métier, on explore des outils IA et on interroge un agent conversationnel. Style console d'agent IA sombre, encre et cyan avec un accent rose, réseau de particules animé.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal site for a meeting with a VP of AI: spectacular, playful, precise
+   IDEA   Sarah as an AI agent you can operate: plug her in, run her missions, query her
+   PICTURE her portrait inside a live agent HUD over a moving node network
+   COLOUR one night world: ink #041a24, cyan #7fdcec, hot pink #ff2e7e, white
+   TYPE   Space Grotesk display + Inter text
+   LAYOUT laptop: portrait HUD left, name and commands right; phone: portrait, name, commands */
+:root{color-scheme:dark;--bg:#041a24;--p1:#082a38;--p2:#0d3747;--line:#1d4a5b;--ink:#eaf7fb;--mute:#9cc0cc;--cy:#7fdcec;--hot:#ff2e7e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:21px;line-height:1.2}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.band{padding-block:clamp(44px,6vw,92px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:17px;color:var(--mute);max-width:60ch;margin-top:14px}
+.hint{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--cy);margin-top:14px}
+.hint::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--hot);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:rgba(4,26,36,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav div{display:flex;align-items:center;gap:6px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:18px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:#2fe39a;box-shadow:0 0 12px #2fe39a}
+.nav a.l{text-decoration:none;font-size:15px;padding:8px 10px;border-radius:8px;color:var(--mute)}
+.nav a.l:hover{color:#fff;background:var(--p2)}
+@media(max-width:820px){.nav a.l{display:none}}
+</style>
+<nav class="nav"><div>
+  <a class="brand" href="#top"><i></i>Agent Sarah</a>
+  <a class="l" href="#plug">Plug &amp; play</a><a class="l" href="#missions">Missions IA</a><a class="l" href="#metiers">Expertises</a><a class="l" href="#outils">Outils IA</a><a class="l" href="#agent">Interroger l'agent</a><a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 22% 40%,#0e4254 0,transparent 55%),var(--bg)}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:min(78svh,720px)}
+.hud{position:relative;width:min(100%,400px);aspect-ratio:1;margin-inline:auto}
+.hud .r{position:absolute;border-radius:50%;inset:0}
+.hud .r1{background:conic-gradient(from 0deg,var(--hot),transparent 30%,var(--cy) 55%,transparent 80%,var(--hot));animation:spin 7s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+.hud .r2{inset:6%;border:1.5px dashed #3f7f92;animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.face{position:absolute;inset:12%;border-radius:50%;overflow:hidden;box-shadow:0 0 50px rgba(127,220,236,.35)}
+.face img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.06) saturate(1.05)}
+.face::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(127,220,236,.16),transparent 40%,rgba(255,46,126,.2));mix-blend-mode:screen;z-index:1}
+.face::after{content:"";position:absolute;left:0;right:0;height:26%;top:-26%;background:linear-gradient(180deg,transparent,rgba(127,220,236,.5));border-bottom:2px solid var(--cy);animation:scan 3.6s ease-in-out infinite;z-index:2}
+@keyframes scan{0%{top:-26%}60%,100%{top:100%}}
+.tag{position:absolute;background:rgba(4,26,36,.9);border:1px solid var(--cy);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600;white-space:nowrap;z-index:3}
+.tag.a{left:-2%;top:10%}.tag.b{right:-4%;top:44%;border-color:var(--hot)}.tag.c{left:4%;bottom:8%}
+.tag b{color:#2fe39a}
+.hero h1{font-size:clamp(52px,8vw,104px);line-height:.95}
+.hero h1 span{display:block;font-size:.34em;font-weight:500;color:var(--cy);letter-spacing:0;margin-bottom:12px}
+.role{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(19px,2.1vw,25px);font-weight:500;margin-top:18px}
+.type{min-height:3.2em;margin-top:14px;font-size:17px;color:var(--mute);max-width:52ch}
+.type::after{content:"";display:inline-block;width:9px;height:1.05em;background:var(--hot);vertical-align:-3px;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cmds{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cmd{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:12px;background:var(--p1);border:1.5px solid var(--line);text-decoration:none;font-weight:600;transition:transform .15s,border-color .15s,background .15s}
+.cmd:hover{transform:translateY(-3px);border-color:var(--cy);background:var(--p2)}
+.cmd.p{background:var(--hot);border-color:var(--hot);color:#fff}
+.cmd kbd{font:600 13px Inter;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 7px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));border-top:1px solid var(--line);margin-top:28px}
+.facts div{padding:14px 12px 0 0}
+.facts strong{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:32px;line-height:1.1}
+.facts span{font-size:14px;color:var(--mute);line-height:1.35;display:block}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hud{width:min(78%,300px)}.tag{font-size:12px}}
+</style>
+<header class="hero band" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="hud">
+      <i class="r r1"></i><i class="r r2"></i>
+      <div class="face"><img src="photo.jpg" alt="Portrait de Sarah Barone" width="400" height="400"></div>
+      <span class="tag a"><b>●</b> en ligne</span><span class="tag b">Plug &amp; play</span><span class="tag c">Indépendante · Marseille</span>
+    </div>
+    <div>
+      <h1><span>Sarah Barone, version agent</span>Agent Sarah</h1>
+      <p class="role">Senior PMO, Delivery Lead · AI products</p>
+      <p class="type" id="type" aria-label="Depuis 3 ans au département Digital Transformation de la CMA CGM, du CRM aux produits IA du Customer Care et des Sales."></p>
+      <div class="cmds">
+        <a class="cmd p" href="#plug"><kbd>1</kbd>Brancher l'agent</a>
+        <a class="cmd" href="#missions"><kbd>2</kbd>Lancer les missions</a>
+        <a class="cmd" href="#agent"><kbd>3</kbd>Lui poser une question</a>
+      </div>
+      <div class="facts">
+        <div><strong>15 ans</strong><span>de programmes de transformation digitale</span></div>
+        <div><strong>5</strong><span>produits CRM et IA chez CMA CGM</span></div>
+        <div><strong>5</strong><span>mondes connectés : métier, IT, data, IA, product</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.plug{background:var(--p1)}
+.pg{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:28px}
+.hub{position:relative;width:min(100%,520px);aspect-ratio:1;margin-inline:auto}
+.hub svg{position:absolute;inset:0;width:100%;height:100%}
+.cable{stroke:#2c5d6e;stroke-width:.9;stroke-dasharray:1.5 2;fill:none;transition:stroke .3s}
+.cable.on{stroke:var(--cy);stroke-width:1.3;stroke-dasharray:3 2;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-10}}
+.core{position:absolute;left:50%;top:50%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;border:3px solid var(--line);transition:border-color .3s,box-shadow .3s}
+.core img{width:100%;height:100%;object-fit:cover;display:block}
+.hub.full .core{border-color:var(--hot);box-shadow:0 0 0 8px rgba(255,46,126,.18),0 0 60px rgba(255,46,126,.5)}
+.port{position:absolute;transform:translate(-50%,-50%);width:25%;aspect-ratio:1;border-radius:50%;background:var(--bg);border:2px solid #3b6c7c;display:grid;place-content:center;text-align:center;font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;font-size:clamp(14px,1.9vw,19px);line-height:1.15;transition:transform .2s,background .3s,border-color .3s,color .3s}
+.port small{display:block;font:500 12px Inter;color:var(--mute);margin-top:3px}
+.port:hover{transform:translate(-50%,-50%) scale(1.08);border-color:var(--cy)}
+.port.on{background:var(--cy);border-color:var(--cy);color:#041a24}.port.on small{color:#0d3747}
+.port.sel{box-shadow:0 0 0 5px rgba(255,46,126,.55)}
+.pinfo{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:26px}
+.meter{display:flex;gap:6px;margin:0 0 18px}
+.meter i{flex:1;height:8px;border-radius:4px;background:var(--p2);transition:background .3s}.meter i.on{background:var(--cy)}
+.hub.full~.x,.pinfo.full .meter i{background:var(--hot)}
+.pinfo .cnt{font-size:14px;color:var(--mute);margin-bottom:6px}
+.pinfo ul{margin:12px 0 0;padding-left:1.1em;display:grid;gap:6px;color:#cfe6ee}
+.pinfo p{color:#cfe6ee;margin-top:10px}
+.all{margin-top:20px;min-height:46px;padding:0 18px;border-radius:999px;background:none;border:1.5px solid var(--cy);font-weight:600}
+.all:hover{background:var(--cy);color:#041a24}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="plug band" id="plug"><div class="in">
+  <h2>Plug &amp; play : une ressource indépendante qui se branche partout</h2>
+  <p class="lead">Chez CMA CGM, j'ai travaillé avec les cinq mondes qui font un produit IA. Aucun temps d'adaptation : je parle déjà leur langue.</p>
+  <p class="hint">Cliquez sur chaque connecteur pour le brancher</p>
+  <div class="pg">
+    <div class="hub" id="hub"><svg viewBox="0 0 100 100" id="cables" aria-hidden="true"></svg><div class="core"><img src="photo.jpg" alt=""></div></div>
+    <div class="pinfo" id="pinfo">
+      <div class="meter" id="meter"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="cnt" id="pcnt">0 connecteur branché sur 5</p>
+      <h3 id="pt">Agent Sarah, prêt à être branché</h3>
+      <div id="pb"><p>Métier, IT, data, IA et product : cinq équipes, cinq vocabulaires, une seule personne pour faire avancer le produit entre elles.</p></div>
+      <button class="all" id="pall" type="button">Tout brancher d'un coup</button>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:30px;position:relative}
+.tab{position:relative;background:var(--p1);border:1.5px solid var(--line);border-radius:14px;padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;transition:transform .15s,border-color .2s,background .2s}
+.tab:hover{transform:translateY(-4px);border-color:var(--cy)}
+.tab b{font-family:"Space Grotesk",Inter,sans-serif;font-size:17px;line-height:1.2}
+.tab small{font-size:13px;color:var(--mute);line-height:1.3}
+.tab .n{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:14px;color:var(--cy)}
+.tab[aria-selected=true]{background:var(--cy);border-color:var(--cy);color:#041a24}
+.tab[aria-selected=true] small,.tab[aria-selected=true] .n{color:#0d3747}
+.tab.now .n{color:var(--hot)}.tab.now[aria-selected=true]{background:var(--hot);border-color:var(--hot);color:#fff}.tab.now[aria-selected=true] small,.tab.now[aria-selected=true] .n{color:#fff}
+.mp{margin-top:14px;background:var(--p1);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px}
+.mp .stt{display:inline-block;font-size:14px;font-weight:600;border-radius:999px;padding:3px 12px;background:var(--p2);color:var(--cy);margin-bottom:12px}
+.mp .stt.live{background:var(--hot);color:#fff}
+.mp h3{font-size:clamp(22px,2.6vw,30px)}
+.mp p{color:#cfe6ee;margin-top:12px}
+.mp ul{margin:0;padding-left:1.1em;display:grid;gap:8px;color:#cfe6ee;align-content:start}
+.auto{margin-top:20px}.auto span{font-size:14px;color:var(--mute)}
+.auto div{display:flex;gap:6px;margin-top:6px}.auto i{flex:1;height:10px;border-radius:5px;background:var(--p2)}.auto i.on{background:linear-gradient(90deg,var(--cy),var(--hot))}
+.mrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.play{min-height:46px;padding:0 18px;border-radius:999px;background:var(--hot);border:0;color:#fff;font-weight:600}
+@media(max-width:860px){.mp{grid-template-columns:minmax(0,1fr)}.tabs{gap:6px}.tab{padding:10px 6px;align-items:center;text-align:center}.tab small{display:none}.tab b{font-size:13px}}
+</style>
+<section class="band" id="missions"><div class="in">
+  <h2>3 ans chez CMA CGM : 5 missions, du CRM à l'IA qui agit</h2>
+  <p class="lead">Département Digital Transformation de la CMA CGM, Customer Care &amp; Sales. À chaque mission, l'IA prend un peu plus d'autonomie.</p>
+  <div class="mrow"><button class="play" id="play" type="button">▶ Lancer la séquence</button><span class="hint" style="margin:0">ou cliquez sur une mission</span></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="mp" id="mp" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+<style>
+.met{background:var(--p1)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{min-height:46px;padding:0 18px;border-radius:999px;background:var(--bg);border:1.5px solid #3b6c7c;font-weight:600;transition:transform .15s,background .2s,border-color .2s}
+.chip:hover{transform:translateY(-3px);border-color:var(--cy)}
+.chip[aria-pressed=true]{background:var(--cy);border-color:var(--cy);color:#041a24}
+.xp{margin-top:18px;min-height:3.4em;font-size:17px;color:#cfe6ee;max-width:75ch}
+.tl{position:relative;height:60px;margin:22px 0 8px;border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;border-right:2px solid var(--p1);background:#1f5567;transition:background .3s,opacity .3s;border:0;border-right:2px solid var(--p1);border-radius:0}
+.seg.hl{background:var(--cy);color:#041a24}.seg.cma.hl,.seg.cma{background:var(--hot);color:#fff}.seg.dim{opacity:.22}
+.yrs{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.job{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;transition:opacity .3s,border-color .3s,transform .3s}
+.job.hl{border-color:var(--cy);transform:translateY(-3px)}.job.dim{opacity:.28}
+.job .d{font-size:14px;color:var(--cy);white-space:nowrap}
+.job p{color:var(--mute);font-size:15px;margin-top:6px}
+.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:40px}
+.side h3{margin-bottom:10px;font-size:19px}
+.side ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.side li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.side li span:last-child{color:var(--mute);text-align:right}
+@media(max-width:800px){.jobs,.side{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="met band" id="metiers"><div class="in">
+  <h2>Mes expertises métiers, sur 15 ans de projets</h2>
+  <p class="lead">Je ne pilote pas des projets hors-sol : je connais les métiers pour lesquels je livre.</p>
+  <p class="hint">Cliquez sur une expertise pour voir où je l'ai construite</p>
+  <div class="chips" id="xchips"></div>
+  <p class="xp" id="xp">Customer Care, Sales, Procurement, Retail, Shipping, Énergie, Secteur public, Entrepreneuriat : huit terrains, six employeurs ou clients, une même méthode de pilotage.</p>
+  <div class="tl" id="tl"></div>
+  <div class="yrs"><span>2011</span><span>2014</span><span>2017</span><span>2020</span><span>2023</span><span>aujourd'hui</span></div>
+  <div class="jobs" id="jobs"></div>
+  <div class="side">
+    <div><h3>Certifications et diplômes</h3><ul>
+      <li><span>Professional Scrum Master I</span><span>2023</span></li><li><span>AgilePM Foundation, APMG</span><span>2023</span></li>
+      <li><span>WSET niveaux 2 et 3</span><span>vin</span></li>
+      <li><span>Bac+5 Finance internationale, American Business School</span><span>2011</span></li>
+      <li><span>Associate Degree, Santa Fe College, Floride</span><span>2009</span></li></ul></div>
+    <div><h3>Outils de pilotage</h3><ul>
+      <li><span>Salesforce CRM</span><span>CRM</span></li><li><span>Jira, Smartsheet, Hive</span><span>delivery</span></li>
+      <li><span>MS Project</span><span>planning</span></li><li><span>SAP Ariba, Zycus, MS Dynamics</span><span>procurement, ERP</span></li></ul></div>
+    <div><h3>Langues</h3><ul>
+      <li><span>Français</span><span>langue maternelle</span></li><li><span>Anglais</span><span>bilingue, 2 ans aux États-Unis</span></li>
+      <li><span>Italien</span><span>notions</span></li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:30px}
+.tool{aspect-ratio:1/1.05;perspective:900px;background:none;border:0;padding:0}
+.tool .c{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d;display:block}
+.tool[aria-pressed=true] .c{transform:rotateY(180deg)}
+.tool .f,.tool .k{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left}
+.tool .f{background:linear-gradient(160deg,var(--p2),var(--p1));border:1.5px solid var(--line)}
+.tool:hover .f{border-color:var(--cy)}
+.tool .f svg{position:absolute;top:16px;left:16px;width:44px;height:44px}
+.tool .f b{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;line-height:1.1}
+.tool .f small{color:var(--mute);font-size:14px;margin-top:4px}
+.tool .k{background:var(--cy);color:#041a24;transform:rotateY(180deg);justify-content:center;font-size:15px;line-height:1.45;font-weight:500}
+.made{margin-top:22px;color:#cfe6ee;font-size:17px;max-width:75ch}
+@media(max-width:1000px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tool .k{font-size:14px;padding:12px}}
+</style>
+<section class="band" id="outils"><div class="in">
+  <h2>L'IA, je la pilote et je la pratique tous les jours</h2>
+  <p class="lead">Je ne fais pas que coordonner des projets IA : j'utilise les outils moi-même, pour comprendre ce qu'ils savent vraiment faire.</p>
+  <p class="hint">Cliquez sur une carte pour la retourner</p>
+  <div class="tools" id="tools"></div>
+  <p class="made">Mes projets personnels montés avec l'IA : livres pour enfants, affiches vintage, sites internet, standards téléphoniques. Ce site aussi, conçu avec Claude.</p>
+</div></section>
+
+<style>
+.agent{background:var(--p1)}
+.ag{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+.chat{background:var(--bg);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;height:580px}
+.chead{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.chead img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--hot)}
+.chead b{font-family:"Space Grotesk",Inter,sans-serif}.chead small{display:block;color:#2fe39a;font-size:13px}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.m{max-width:88%;padding:12px 16px;border-radius:14px;line-height:1.55}
+.m.u{align-self:flex-end;background:var(--hot);color:#fff;border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:var(--p2);border-bottom-left-radius:4px}
+.steps{list-style:none;margin:0 0 8px;padding:0;font-size:13px;color:var(--cy)}
+.steps li::before{content:"✓ "}.steps li.w::before{content:"◌ ";color:var(--mute)}
+.qs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0;border-top:1px solid var(--line)}
+.q{background:none;border:1.5px solid #3b6c7c;border-radius:999px;padding:7px 13px;font-size:14px;min-height:40px}
+.q:hover{border-color:var(--cy)}.q:disabled,.ask button:disabled{opacity:.45;cursor:default}
+.ask{display:flex;gap:8px;padding:12px 18px 18px}
+.ask input{flex:1;font:16px Inter,sans-serif;background:var(--p1);border:1.5px solid #3b6c7c;border-radius:12px;color:#fff;padding:0 14px;min-height:48px}
+.ask input::placeholder{color:#7f9fa9}
+.ask button{background:var(--hot);color:#fff;border:0;border-radius:12px;padding:0 18px;font-weight:600;min-height:48px}
+@media(max-width:900px){.ag{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="agent band" id="agent"><div class="in ag">
+  <div>
+    <h2>Interrogez Agent Sarah</h2>
+    <p class="lead">Posez une question : l'agent cherche dans mon parcours et répond. Choisissez une question ou écrivez la vôtre.</p>
+    <p class="note">Agent scripté à partir de mon CV, sans appel externe : il fonctionne même sans réseau, en plein rendez-vous.</p>
+  </div>
+  <div class="chat">
+    <div class="chead"><img src="photo.jpg" alt=""><div><b>Agent Sarah</b><small>● en ligne</small></div></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="qs" id="qs">
+      <button class="q" type="button" data-q="why">Pourquoi Sarah pour le département IA ?</button>
+      <button class="q" type="button" data-q="plug">Plug &amp; play, concrètement ?</button>
+      <button class="q" type="button" data-q="mail">MIA Mail, c'est quoi ?</button>
+      <button class="q" type="button" data-q="voice">Et le Voice Bot, pilote US ?</button>
+      <button class="q" type="button" data-q="tools">Quels outils IA utilise-t-elle ?</button>
+      <button class="q" type="button" data-q="intl">Expérience internationale ?</button>
+    </div>
+    <form class="ask" id="ask"><input id="q" type="text" autocomplete="off" aria-label="Votre question" placeholder="Ex. : quelle expérience en procurement ?"><button type="submit" id="send">Envoyer</button></form>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--hot);color:#fff}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:center}
+.contact h2{font-size:clamp(34px,5vw,60px)}
+.contact p{margin-top:14px;font-size:17px}
+.ways{display:flex;flex-direction:column;gap:10px;font-size:19px;font-weight:600}
+.ways div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ways button{background:#041a24;color:#fff;border:0;border-radius:999px;padding:0 16px;min-height:42px;font-weight:600;font-size:14px}
+.foot{font-size:14px;margin-top:36px;grid-column:1/-1}
+@media(max-width:760px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="contact band" id="contact"><div class="in">
+  <div><h2>Branchez-moi sur vos produits IA</h2><p>Indépendante, plug &amp; play, déjà dans la maison : opérationnelle dès le premier jour.</p></div>
+  <div class="ways">
+    <div><span>sarah.barone.k@gmail.com</span><button type="button" id="cp">Copier l'email</button></div>
+    <div><span>+33 6 37 10 20 70</span></div>
+  </div>
+  <p class="foot">Sarah Barone · Senior PMO, Delivery Lead AI products · indépendante · Marseille</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+
+/* hero: typed lines */
+const LINES=["Depuis 3 ans au département Digital Transformation de la CMA CGM, du CRM aux produits IA du Customer Care et des Sales.","Plug & play : je travaille déjà avec le métier, l'IT, la data, l'IA et le product.","Indépendante et plug & play : Voice Bot, MIA Web, MIA Mail, je livre des produits IA."];
+const ty=$("#type");
+async function typeLoop(){if(reduce){ty.textContent=LINES[0];return}
+  for(let i=0;;i=(i+1)%LINES.length){const t=LINES[i];for(let k=1;k<=t.length;k++){ty.textContent=t.slice(0,k);await wait(22)}await wait(2600);for(let k=t.length;k>=0;k-=3){ty.textContent=t.slice(0,k);await wait(10)}}}
+typeLoop();
+
+/* hero: node network */
+const cv=$("#net"),cx=cv.getContext("2d");let W=0,H=0,P=[],seen=true,mx=-999,my=-999;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  const n=Math.round(Math.min(90,W*H/14000));let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  P=Array.from({length:n},(_,i)=>({x:rnd()*W,y:rnd()*H,vx:(rnd()-.5)*.35,vy:(rnd()-.5)*.35,h:i%9===0}));frame(true)}
+function frame(once){cx.clearRect(0,0,W,H);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.strokeStyle=`rgba(127,220,236,${(1-d/130)*.28})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  for(const p of P){const d=Math.hypot(p.x-mx,p.y-my);if(d<170){cx.strokeStyle=`rgba(255,46,126,${(1-d/170)*.7})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mx,my);cx.stroke()}
+    cx.fillStyle=p.h?"#ff2e7e":"#7fdcec";cx.beginPath();cx.arc(p.x,p.y,p.h?3:2,0,7);cx.fill()}
+  if(once!==true&&seen&&!reduce)requestAnimationFrame(frame)}
+const nro=new ResizeObserver(size);nro.observe(cv);
+const nio=new IntersectionObserver(e=>{const was=seen;seen=e[0].isIntersecting;if(seen&&!was&&!reduce)requestAnimationFrame(frame)});nio.observe(cv);
+$(".hero").addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+if(!reduce)requestAnimationFrame(frame);
+
+/* plug & play hub */
+const PORTS=[
+ {n:"Métier",s:"Care, Sales, agences",t:"Branchée sur le métier",b:["Je travaille au quotidien avec le Customer Care, les Sales et les agences","Je traduis leurs besoins en priorités produit","J'accompagne le changement jusqu'à l'adoption"]},
+ {n:"IT",s:"internes, GBS, partenaires",t:"Branchée sur l'IT",b:["Release management et suivi de la delivery","Coordination des équipes IT internes, de GBS et des partenaires AI","Qualité des livrables, anomalies et demandes d'évolution"]},
+ {n:"Data",s:"donnée client",t:"Branchée sur la data",b:["Le CRM Salesforce comme socle de la donnée client","Travail avec les équipes data sur la donnée qui alimente les agents","L'intention client au cœur du Customer Assistant"]},
+ {n:"IA",s:"GenAI, agents",t:"Branchée sur l'IA",b:["Initiatives AI du CRM, Customer Care & Sales","Voice Bot, pilote US","Chat Bot client, MIA Web","Mail automation, MIA Mail"]},
+ {n:"Product",s:"roadmap, PO",t:"Branchée sur le product",b:["PMO produit du Customer Assistant MIA : Core, Mail, Customer Intention","3 Product Owners coordonnés au quotidien","Product Committee, roadmap et arbitrages"]}];
+const hub=$("#hub"),cables=$("#cables"),on=new Set();
+PORTS.forEach((p,i)=>{const a=(-90+i*72)*Math.PI/180,x=50+37*Math.cos(a),y=50+37*Math.sin(a);
+  cables.insertAdjacentHTML("beforeend",`<line class="cable" id="cb${i}" x1="50" y1="50" x2="${x}" y2="${y}"/>`);
+  const b=document.createElement("button");b.type="button";b.className="port";b.style.left=x+"%";b.style.top=y+"%";b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<span>${p.n}<small>${p.s}</small></span>`;b.addEventListener("click",()=>plug(i,true));hub.appendChild(b);p.el=b});
+function plug(i,show){on.add(i);const p=PORTS[i];p.el.classList.add("on");p.el.setAttribute("aria-pressed","true");$("#cb"+i).classList.add("on");
+  $$("#meter i").forEach((m,k)=>m.classList.toggle("on",k<on.size));
+  const full=on.size===5;hub.classList.toggle("full",full);$("#pinfo").classList.toggle("full",full);
+  $("#pcnt").textContent=full?"5 connecteurs branchés sur 5 : agent opérationnel":`${on.size} connecteur${on.size>1?"s":""} branché${on.size>1?"s":""} sur 5`;
+  if(show){PORTS.forEach(q=>q.el.classList.toggle("sel",q===p));$("#pt").textContent=p.t;$("#pb").innerHTML="<ul>"+p.b.map(x=>`<li>${x}</li>`).join("")+"</ul>"}
+  if(full)$("#pall").hidden=true}
+$("#pall").addEventListener("click",async()=>{for(let i=0;i<5;i++){if(!on.has(i)){plug(i,false);await wait(260)}}
+  PORTS.forEach(q=>q.el.classList.remove("sel"));$("#pt").textContent="Plug & play : opérationnelle dès le premier jour";
+  $("#pb").innerHTML="<p>Indépendante et autonome, je fais le lien entre les cinq équipes sans temps d'adaptation : je connais déjà les personnes, les outils et la gouvernance de CMA CGM.</p>"});
+
+/* missions */
+const M=[
+ {n:"CRM Sales",s:"La fondation data",st:"Mission 1 · 01/2024 – 10/2025",h:"PMO du déploiement du CRM Sales sur Salesforce",p:"Le socle : la relation commerciale dans un CRM commun, à l'international, pour que la donnée existe avant l'IA.",b:["Déploiement international du CRM Salesforce pour les équipes Sales","Coordination quotidienne de 3 Product Owners","Release management : planification et suivi des mises en production","Point de contact entre l'éditeur, les équipes métiers et le cabinet de conseil","Comitologie et reporting au top management","Gestion de la roadmap, du portefeuille de projets et des risques"],a:"Niveau 1 : la donnée est prête"},
+ {n:"Initiatives AI CRM",s:"Care & Sales",st:"Mission 2 · 01/2024 – 10/2025",h:"PMO des initiatives AI du CRM, Customer Care & Sales",p:"Des idées aux cas d'usage : un portefeuille transverse d'initiatives d'IA générative dans le CRM, pour le Customer Care et les Sales.",b:["Pilotage de l'implémentation de l'IA générative sur Salesforce CRM","Portefeuille des initiatives AI, Customer Care & Sales","Cadrage et priorisation des cas d'usage avec les métiers","Gouvernance commune entre métiers, IT, éditeur et partenaires AI","Articulation avec le programme Customer Care Digital"],a:"Niveau 2 : l'IA assiste les équipes"},
+ {n:"Voice Bot",s:"Pilote US",st:"Mission 3 · pilote US · 11/2025 – 02/2026",h:"Voice Bot Customer Care, pilote aux États-Unis",p:"Le premier agent face aux clients : un voice bot qui prend en charge des appels du Customer Care, lancé en pilote aux États-Unis.",b:["Pilotage global de l'implémentation de la solution AI Voice","Coordination du pays pilote, des équipes métier et techniques","Préparation des UAT, intégration et suivi des dépendances jusqu'à la mise en production","Coordination transverse avec 3 projets connexes","Sécurisation de la livraison des APIs avec les équipes IA et IT"],a:"Niveau 3 : l'IA parle aux clients"},
+ {n:"MIA Web",s:"Chatbot client",st:"Mission 4 · livrée en juillet 2026",h:"MIA Web, le chatbot client",p:"L'IA passe à l'écrit : MIA Web, chatbot e-commerce et Customer Care, dialogue directement avec les clients.",b:["Coordination de bout en bout (priorités, sprints, jalons) avec Business, Product, Tech, Data et IA","Pilotage des releases et respect du delivery","UAT, triage des anomalies et critères de mise en production","Alignement des 4 PO et des équipes Customer Care Transfo & HO","Suivi du produit et de ses évolutions après le lancement","Comitologie : Steerco, Product Committee, Functional Design Authority"],a:"Niveau 4 : l'IA converse"},
+ {n:"MIA Mail",s:"Mails des agents",st:"Mission 5 · en cours",h:"MIA Mail, l'automatisation des mails des agents",p:"L'IA qui agit : comprendre l'intention du client dans un mail et automatiser son traitement pour les agents en agence.",b:["PMO produit de MIA sur les volets Core, Mail et Customer Intention","Préparation et présentation des supports du Product Committee","Roadmap, releases et arbitrages entre les volets du produit"],a:"Niveau 5 : l'IA traite à la place de l'humain"}];
+const tabs=$("#tabs"),mp=$("#mp");let cur=4,playing=false;
+tabs.innerHTML=M.map((m,i)=>`<button class="tab${i===4?" now":""}" type="button" role="tab" data-i="${i}"><span class="n">${i+1}</span><b>${m.n}</b><small>${m.s}</small></button>`).join("");
+function showM(i){cur=i;const m=M[i];$$(".tab").forEach((t,k)=>t.setAttribute("aria-selected",k===i));
+  mp.innerHTML=`<div><span class="stt${i===4?" live":""}">${m.st}</span><h3>${m.h}</h3><p>${m.p}</p><div class="auto"><span>${m.a}</span><div>${M.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div></div></div><ul>${m.b.map(x=>`<li>${x}</li>`).join("")}</ul>`}
+tabs.addEventListener("click",e=>{const t=e.target.closest(".tab");if(t){playing=false;showM(+t.dataset.i)}});
+$("#play").addEventListener("click",async()=>{if(playing)return;playing=true;for(let i=0;i<5&&playing;i++){showM(i);await wait(2300)}playing=false});
+showM(4);
+
+/* expertises + career */
+const T0=2011+8/12,T1=2027;
+const JOBS=[
+ {id:"cma",n:"CMA CGM",a:2024,b:2027,d:"01/2024 – aujourd'hui · indépendante · Marseille",p:"Senior PMO, Delivery Lead AI products au département Digital Transformation de la CMA CGM : CRM Sales, initiatives AI, Voice Bot, MIA Web, MIA Mail."},
+ {id:"al",n:"Air Liquide",a:2020+8/12,b:2024,d:"09/2020 – 12/2023 · indépendante · Paris",p:"Senior PMO du déploiement mondial d'une solution e-procurement Sourcing to Contract, en anglais. 8 chefs de projet locaux, 2 PMO encadrés, budget OPEX/CAPEX."},
+ {id:"wwm",n:"Wine With Me",full:"Wine With Me · Les Épicuriennes",a:2017+4/12,b:2020+7/12,d:"05/2017 – 07/2020 · fondatrice",p:"Deux sociétés événementielles B2B créées : team buildings vin et champagne, soirées jusqu'à 200 personnes."},
+ {id:"talan",n:"Talan",full:"Talan Solutions",a:2015+2/12,b:2017+4/12,d:"03/2015 – 05/2017 · Paris",p:"IT Project Manager : Française des Jeux (politique voyages et notes de frais), Citelum groupe EDF (chef de projet Agile, Microsoft Dynamics AX)."},
+ {id:"qb",n:"Quickborn",full:"Quickborn Consulting",a:2013,b:2015+2/12,d:"01/2013 – 03/2015 · Paris",p:"Integration PM pour les Galeries Lafayette : coordination de 30 développeurs à Budapest pour livrer la roadmap produit, planning, budget, risques."},
+ {id:"disapi",n:"Disapi",full:"Disapi Consulting",a:2011+8/12,b:2013,d:"09/2011 – 12/2012 · Paris",p:"Déploiement européen de SAP Ariba Procure to Pay pour Sopra Steria (France, Allemagne, Angleterre), en anglais."}];
+const X=[
+ {n:"Customer Care",j:["cma"],t:"CMA CGM : initiatives AI du CRM, Voice Bot en pilote aux États-Unis, MIA Web, MIA Mail et programme Customer Care Digital."},
+ {n:"Sales",j:["cma"],t:"CMA CGM : déploiement du CRM Sales sur Salesforce et initiatives AI au service des équipes commerciales."},
+ {n:"Procurement",j:["al","disapi"],t:"Air Liquide : e-procurement Sourcing to Contract pour toutes les entités du groupe. Sopra Steria : SAP Ariba Procure to Pay dans trois pays."},
+ {n:"Retail",j:["qb"],t:"Galeries Lafayette : Integration PM, interlocutrice unique de l'éditeur et du client, 30 développeurs coordonnés à Budapest pour livrer la roadmap produit."},
+ {n:"Shipping et logistique",j:["cma"],t:"CMA CGM : trois ans au cœur d'un leader mondial du transport maritime, côté relation client et agences."},
+ {n:"Énergie et industrie",j:["al","talan"],t:"Air Liquide (gaz industriels) et Citelum, groupe EDF (éclairage et électricité)."},
+ {n:"Secteur public",j:["talan"],t:"Française des Jeux : étude et optimisation de la politique voyages et des notes de frais."},
+ {n:"Entrepreneuriat",j:["wwm"],t:"Deux sociétés créées et dirigées pendant plus de 3 ans : vendre, livrer, gérer un budget, sans filet."}];
+$("#tl").innerHTML=JOBS.map(j=>`<button type="button" class="seg${j.id==="cma"?" cma":""}" data-j="${j.id}" style="left:${(j.a-T0)/(T1-T0)*100}%;width:${(j.b-j.a)/(T1-T0)*100}%"><span>${j.n}</span></button>`).join("");
+$("#jobs").innerHTML=JOBS.map(j=>`<div class="job" data-j="${j.id}"><h3>${j.full||j.n}</h3><span class="d">${j.d}</span><p>${j.p}</p></div>`).join("");
+$("#xchips").innerHTML=X.map((x,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false">${x.n}</button>`).join("");
+const XP0=$("#xp").textContent;
+function hl(ids,txt,chip){$$("#xchips .chip").forEach((c,k)=>c.setAttribute("aria-pressed",k===chip));
+  $$("[data-j]").forEach(e=>{const m=ids&&ids.includes(e.dataset.j);e.classList.toggle("hl",!!m);e.classList.toggle("dim",!!ids&&!m)});$("#xp").textContent=txt}
+$("#xchips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const i=+c.dataset.i;
+  if(c.getAttribute("aria-pressed")==="true")hl(null,XP0,-1);else hl(X[i].j,X[i].t,i)});
+$("#tl").addEventListener("click",e=>{const s=e.target.closest(".seg");if(!s)return;const j=JOBS.find(x=>x.id===s.dataset.j);hl([j.id],(j.full||j.n)+" : "+j.p,-1)});
+function fitSegs(){$$(".seg span").forEach(s=>{s.style.visibility="visible";if(s.scrollWidth>s.parentElement.clientWidth-14)s.style.visibility="hidden"})}
+const tro=new ResizeObserver(fitSegs);tro.observe($("#tl"));
+
+/* AI tools */
+const TL=[
+ {n:"Claude Code",s:"agents et prototypes",k:"Je construis mes propres agents autonomes et automatisations, de l'idée au prototype testé.",i:'<path d="M12 14l-7 8 7 8M32 14l7 8-7 8M25 10l-6 24" stroke="#7fdcec" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+ {n:"Claude",s:"analyse et synthèse",k:"Analyse de documents, préparation des comités, synthèses et supports structurés.",i:'<path d="M8 10h28v18H20l-8 7v-7H8z" stroke="#7fdcec" stroke-width="3" fill="none" stroke-linejoin="round"/>'},
+ {n:"ChatGPT",s:"recherche et rédaction",k:"Recherche, brainstorming et premières versions de contenus.",i:'<circle cx="22" cy="22" r="13" stroke="#7fdcec" stroke-width="3" fill="none"/><path d="M16 22h12M22 16v12" stroke="#ff2e7e" stroke-width="3" stroke-linecap="round"/>'},
+ {n:"Gemini",s:"images et visuels",k:"Génération d'images et de visuels à partir de prompts travaillés.",i:'<path d="M22 6c1 9 7 15 16 16-9 1-15 7-16 16-1-9-7-15-16-16 9-1 15-7 16-16z" fill="#7fdcec"/>'},
+ {n:"Canva",s:"design assisté par IA",k:"Mise en forme rapide de supports et de visuels avec les fonctions IA.",i:'<rect x="7" y="9" width="30" height="26" rx="5" stroke="#7fdcec" stroke-width="3" fill="none"/><circle cx="17" cy="19" r="3" fill="#ff2e7e"/><path d="M9 31l9-8 6 5 5-4 7 7" stroke="#7fdcec" stroke-width="3" fill="none"/>'},
+ {n:"ElevenLabs",s:"voix IA",k:"Génération de voix et prototypes d'agents vocaux.",i:'<path d="M8 18v8M15 12v20M22 7v30M29 12v20M36 18v8" stroke="#7fdcec" stroke-width="3" stroke-linecap="round"/><path d="M22 7v30" stroke="#ff2e7e" stroke-width="3" stroke-linecap="round"/>'}];
+$("#tools").innerHTML=TL.map(t=>`<button class="tool" type="button" aria-pressed="false"><span class="c"><span class="f"><svg viewBox="0 0 44 44" aria-hidden="true">${t.i}</svg><b>${t.n}</b><small>${t.s}</small></span><span class="k">${t.k}</span></span></button>`).join("");
+$("#tools").addEventListener("click",e=>{const t=e.target.closest(".tool");if(t)t.setAttribute("aria-pressed",t.getAttribute("aria-pressed")!=="true")});
+
+/* agent chat */
+const A={
+ why:[["lecture du parcours CMA CGM","recoupement avec le CV","rédaction"],"Parce qu'elle a déjà fait ses preuves et a délivré plusieurs produits en respectant les délais donnés par la direction : le CRM Sales, les initiatives AI du CRM pour le Customer Care et les Sales, puis trois produits IA : le Voice Bot en pilote aux États-Unis, le Chat Bot Web et le pilote d'automatisation du mail pour les agents. Elle connaît les équipes métiers, produit, IT, les équipes de déploiement et les équipes data."],
+ plug:[["recherche : plug & play","lecture des 5 connecteurs"],"Sarah est indépendante et autonome. Chez CMA CGM, elle a travaillé avec le métier (Care, Sales, agences), l'IT (équipes internes, GBS, partenaires AI), la data (donnée client du CRM), l'IA (initiatives AI, Voice Bot, Chat Bot, Mail automation) et le product (3 Product Owners, Product Committee). Elle se branche sur une équipe sans temps d'adaptation."],
+ voice:[["recherche : voice bot","lecture de la mission 3"],"Le Voice Bot Customer Care a été lancé en pilote aux États-Unis. Sarah a piloté l'implémentation de bout en bout : coordination du pays pilote, des équipes métier et techniques, préparation des UAT, suivi de l'intégration et des dépendances, coordination avec 3 projets connexes et sécurisation de la livraison des APIs avec les équipes IA et IT."],
+ mail:[["recherche : mail agences","lecture de la mission 5"],"C'est sa mission actuelle : MIA Mail. Elle est PMO produit du Customer Assistant MIA sur trois volets : Core, Mail et Customer Intention. L'objectif : comprendre l'intention du client dans chaque mail et automatiser son traitement pour les agents. Elle prépare le Product Committee et pilote roadmap, releases et arbitrages."],
+ tools:[["recherche : outils IA"],"Elle pratique l'IA au quotidien : Claude Code pour construire ses propres agents et automatisations, Claude pour l'analyse et les synthèses, ChatGPT pour la recherche et la rédaction, Gemini pour les images, Canva pour les supports, ElevenLabs pour la voix. Elle a aussi monté ses propres projets avec l'IA : livres pour enfants, affiches vintage, sites internet, standards téléphoniques. Côté pilotage : Salesforce, Jira, Smartsheet, MS Project."],
+ intl:[["recherche : international","lecture de la carrière"],"Chez Air Liquide, elle a piloté en anglais le déploiement mondial d'une solution e-procurement pour toutes les entités du groupe, avec 8 chefs de projet locaux. Avant : chef de projet e-achats pour le pilotage du déploiement Europe de SAP Ariba (France, Allemagne, Angleterre), puis Integration PM : coordination de 30 développeurs à Budapest pour livrer la roadmap produit des Galeries Lafayette. Bilingue, 2 ans d'études aux États-Unis."],
+ metier:[["recherche : expertises métiers"],"Customer Care et Sales chez CMA CGM, procurement chez Air Liquide et Sopra Steria, retail aux Galeries Lafayette, énergie avec Air Liquide et Citelum, secteur public avec la Française des Jeux, et l'entrepreneuriat avec deux sociétés créées."],
+ gov:[["recherche : gouvernance"],"Avec une comitologie claire : Product Committee, roadmap, release management, suivi de la delivery, budget et risques. Elle coordonne 3 Product Owners au quotidien et tient le portefeuille des initiatives IA Care & Sales. Méthodes Agile, Scrum et Kanban, certifiée Scrum Master et AgilePM."],
+ none:[["recherche dans le parcours"],"Je réponds aux questions sur le parcours de Sarah : ses missions IA chez CMA CGM, son côté plug & play, ses expertises métiers, ses outils. Essayez une des questions proposées."]};
+const KEYS=[["voice",/voice|vocal|t[ée]l[ée]phone|appel/i],["mail",/mail|agence|mia|intention/i],["plug",/plug|ind[ée]pendan|freelance|autonom/i],["tools",/outil|claude|chatgpt|gemini|canva|elevenlabs|jira/i],["intl",/internat|anglais|[ée]tranger|monde|air liquide/i],["metier",/m[ée]tier|achat|procurement|retail|care|sales|vente|secteur|expertise/i],["gov",/gouvern|portefeuille|comit|roadmap|budget|risque|agile|scrum|m[ée]thod|product/i],["why",/pourquoi|ia\b|genai|chatbot|crm|profil|r[ôo]le/i]];
+const msgs=$("#msgs");let busy=false;
+function bubble(c){const d=document.createElement("div");d.className="m "+c;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function lock(v){busy=v;$$(".q").forEach(c=>c.disabled=v);$("#send").disabled=v}
+async function ask(key,qt,inst){if(busy)return;lock(!inst);bubble("u").textContent=qt;
+  const a=bubble("a"),[st,tx]=A[key],ul=document.createElement("ul");ul.className="steps";a.appendChild(ul);
+  for(const s of st){const li=document.createElement("li");li.className="w";li.textContent=s;ul.appendChild(li);msgs.scrollTop=msgs.scrollHeight;if(!inst)await wait(420);li.className=""}
+  const p=document.createElement("p");a.appendChild(p);
+  if(inst||reduce)p.textContent=tx;else{const w=tx.split(" ");for(let i=0;i<w.length;i++){p.textContent+=(i?" ":"")+w[i];if(i%3===0){msgs.scrollTop=msgs.scrollHeight;await wait(28)}}}
+  msgs.scrollTop=msgs.scrollHeight;lock(false)}
+$("#qs").addEventListener("click",e=>{const b=e.target.closest(".q");if(b)ask(b.dataset.q,b.textContent)});
+$("#ask").addEventListener("submit",e=>{e.preventDefault();const q=$("#q").value.trim();if(!q||busy)return;$("#q").value="";ask((KEYS.find(([,r])=>r.test(q))||["none"])[0],q)});
+ask("why",$('.q[data-q="why"]').textContent,true);
+
+$("#cp").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("sarah.barone.k@gmail.com");b.textContent="Email copié"}catch(x){b.textContent="Sélectionnez l'adresse pour la copier"}});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;const t={1:"#plug",2:"#missions",3:"#agent"}[e.key];if(t)$(t).scrollIntoView({behavior:reduce?"auto":"smooth"})});
+}
+</script>
+</body>
+</html>
